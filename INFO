@@ -1,0 +1,289 @@
+# NeXora - AI Career Intelligence Platform
+
+A professional web application for AI-powered career matching and resume analysis built with Flask and Machine Learning.
+
+## 🌟 Features
+
+### Core Functionality
+- **AI-Powered Job Matching**: Machine learning algorithms analyze resumes and match with relevant careers
+- **Skills Gap Analysis**: Identifies missing skills needed for target positions
+- **PDF Resume Upload**: Extract text from PDF resumes automatically
+- **Voice Input**: Speech-to-text for hands-free resume entry
+- **User Authentication**: Secure login and registration system
+- **Match Scoring**: Percentage-based scoring showing how well you match each job
+
+### Technical Highlights
+- **TF-IDF Vectorization**: Advanced text analysis using Term Frequency-Inverse Document Frequency
+- **Cosine Similarity**: Mathematical similarity calculation between resume and jobs
+- **Responsive Design**: Works perfectly on desktop, tablet, and mobile devices
+- **Professional UI**: Modern gradient design with smooth animations
+- **Comprehensive Comments**: Every file extensively documented for learning
+
+## 📁 Project Structure
+
+```
+nexora/
+│
+├── main.py                          # Flask application (main backend)
+│
+├── templates/                       # HTML templates
+│   ├── login.html                   # Login page
+│   ├── register.html                # Registration page
+│   ├── index.html                   # Resume upload page
+│   └── result.html                  # Job matching results
+│
+├── static/                          # Static assets
+│   ├── mic.js                       # Voice input handler
+│   ├── pdf.js                       # PDF upload handler
+│   └── bar-animation.js             # Progress bar animations
+│
+├── src/                             # ML processing modules
+│   ├── load_data.py                 # CSV data loader
+│   ├── preprocessec.py              # Text preprocessing
+│   ├── vectorizer.py                # TF-IDF vectorization
+│   ├── recommender.py               # Similarity calculation
+│   └── skills.py                    # Skills extraction
+│
+├── data/
+│   └── jobs.csv                     # Job database (36 jobs)
+│
+└── users.db                         # SQLite database (auto-created)
+```
+
+## 🚀 Installation & Setup
+
+### Prerequisites
+- Python 3.7 or higher
+- pip (Python package manager)
+
+### Step 1: Install Dependencies
+
+```bash
+pip install flask
+pip install PyPDF2
+pip install pandas
+pip install scikit-learn
+```
+
+### Step 2: Project Setup
+
+1. **Create project folders**:
+```bash
+mkdir nexora
+cd nexora
+mkdir templates static src data
+```
+
+2. **Add all files** to their respective folders as shown in the structure above
+
+3. **Ensure jobs.csv is in data/ folder** with this format:
+```csv
+job_title,category,skills
+Software Engineer,Software,"python, java, data structures"
+Data Scientist,Data,"python, machine learning, statistics"
+```
+
+### Step 3: Run the Application
+
+```bash
+python main.py
+```
+
+The application will start on `http://127.0.0.1:5000`
+
+## 📖 How to Use
+
+### 1. Register an Account
+- Navigate to `http://127.0.0.1:5000/register`
+- Create a username (min 3 characters)
+- Create a password (min 6 characters)
+- Password strength indicator shows security level
+
+### 2. Login
+- Use your credentials to login
+- Session is maintained until logout
+
+### 3. Upload Resume
+You have three options:
+- **Upload PDF**: Click "Upload PDF" and select your resume
+- **Paste Text**: Paste your resume in the text area (min 30 words)
+- **Voice Input**: Click microphone icon to dictate (Chrome/Edge only)
+
+### 4. View Results
+- See top 3 matching jobs
+- View match percentage for each job
+- Identify skills you need to develop
+- Jobs are grouped by category (Software, Data, Cloud, etc.)
+
+## 🔧 Configuration
+
+### Database
+- SQLite database (`users.db`) is created automatically
+- Stores usernames and hashed passwords (SHA-256)
+- For production, consider PostgreSQL and bcrypt
+
+### Security
+- Change `SECRET_KEY` in `main.py` for production:
+```python
+app.secret_key = os.environ.get("SECRET_KEY", "your-secret-key-here")
+```
+
+### Jobs Database
+- Edit `data/jobs.csv` to add/modify jobs
+- Format: `job_title,category,skills`
+- Skills should be comma-separated
+
+### Skills List
+- Edit `SKILLS` list in `src/skills.py` to add more skills
+- Supports programming languages, frameworks, tools, etc.
+
+## 🎨 Customization
+
+### Colors
+Main gradient colors are defined in CSS:
+```css
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+```
+Change these values to customize the theme.
+
+### Logo
+Current logo uses Font Awesome brain icon. To change:
+```html
+<i class="fas fa-brain"></i>  <!-- Change to any FA icon -->
+```
+
+### Match Score Thresholds
+In `result.html`, score colors are set:
+- Green (High): 70%+
+- Orange (Medium): 40-69%
+- Red (Low): 0-39%
+
+## 🧠 Machine Learning Explained
+
+### How It Works
+
+1. **Text Preprocessing** (`preprocessec.py`)
+   - Converts text to lowercase
+   - Removes special characters and numbers
+   - Normalizes whitespace
+
+2. **Vectorization** (`vectorizer.py`)
+   - Converts text to numerical vectors using TF-IDF
+   - Captures both single words and two-word phrases
+   - Removes common English stop words
+
+3. **Similarity Calculation** (`recommender.py`)
+   - Uses cosine similarity to compare vectors
+   - Scores range from 0 (no match) to 1 (perfect match)
+   - Top 3 matches are returned
+
+4. **Skills Extraction** (`skills.py`)
+   - Keyword matching against predefined skill list
+   - Identifies gap between resume and job requirements
+
+## 📱 Browser Compatibility
+
+### Fully Supported
+- Chrome (all features)
+- Edge (all features)
+- Firefox (no voice input)
+- Safari (no voice input)
+
+### Mobile
+- Responsive design works on all devices
+- Voice input available on mobile Chrome
+
+## 🐛 Troubleshooting
+
+### PDF extraction fails
+- Ensure PDF is text-based (not scanned image)
+- Try copying text manually instead
+- Check file size (should be under 10MB)
+
+### No jobs match
+- Ensure resume has at least 30 words
+- Include technical skills from jobs.csv
+- Use industry-standard terminology
+
+### Voice input not working
+- Use Chrome or Edge browser
+- Allow microphone permission when prompted
+- Check microphone is connected and working
+
+### Database errors
+- Delete `users.db` and restart application
+- Database will be recreated automatically
+
+## 📊 Database Schema
+
+### Users Table
+```sql
+CREATE TABLE users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT UNIQUE NOT NULL,
+    password TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+## 🔐 Security Notes
+
+**Current Implementation (Development)**:
+- SHA-256 password hashing
+- Session-based authentication
+- No HTTPS (development only)
+
+**Production Recommendations**:
+- Use bcrypt or Argon2 for password hashing
+- Enable HTTPS/SSL
+- Add CSRF protection
+- Implement rate limiting
+- Use environment variables for secrets
+- Add SQL injection prevention (already using parameterized queries)
+
+## 🎓 Learning Resources
+
+This project demonstrates:
+- Flask web framework
+- SQLite database operations
+- Machine Learning (TF-IDF, Cosine Similarity)
+- PDF processing with PyPDF2
+- Web Speech API
+- Responsive CSS design
+- JavaScript DOM manipulation
+
+## 📝 License
+
+This project is for educational purposes.
+
+## 👥 Credits
+
+- **scikit-learn**: Machine learning library
+- **Flask**: Web framework
+- **PyPDF2**: PDF processing
+- **Font Awesome**: Icon library
+
+## 🚀 Future Enhancements
+
+Potential improvements:
+- Export results as PDF
+- Email job recommendations
+- Save favorite jobs
+- Advanced NLP for better skill extraction
+- Integration with LinkedIn
+- Real-time job market data
+- Career path recommendations
+- Interview preparation tips
+- Salary insights
+
+## 📧 Support
+
+For issues or questions:
+1. Check this README
+2. Review code comments
+3. Test with sample data
+4. Check browser console for errors
+
+---
+
+**Built with ❤️ using Flask, scikit-learn, and modern web technologies**

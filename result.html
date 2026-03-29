@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Matches | NeXora</title>
+    <!-- Font Awesome for professional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== CSS RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ===== BODY & BACKGROUND ===== */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            color: #1a202c;
+            line-height: 1.6;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .page {
+            max-width: 900px;
+            margin: 0 auto;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== HEADER ===== */
+        .page-header {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .title i {
+            color: #667eea;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #718096;
+            font-weight: 400;
+        }
+
+        /* ===== RESULTS SECTION ===== */
+        .results {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* ===== DOMAIN TITLE ===== */
+        /* Category headers for job groupings */
+        .domain-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            padding: 1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 1rem;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .domain-title i {
+            font-size: 1.35rem;
+        }
+
+        /* ===== JOB CARD ===== */
+        /* Individual job recommendation cards */
+        .job-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 1rem;
+        }
+
+        .job-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+            border-color: #667eea;
+        }
+
+        .job-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .job-title i {
+            color: #667eea;
+            font-size: 1.5rem;
+        }
+
+        /* ===== SCORE SECTION ===== */
+        /* Match percentage visualization */
+        .score-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .bar-container {
+            width: 100%;
+            height: 12px;
+            background: #edf2f7;
+            border-radius: 100px;
+            overflow: hidden;
+            margin-bottom: 0.75rem;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 100px;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated shimmer effect for progress bars */
+        .bar-fill::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            to { left: 100%; }
+        }
+
+        /* Color coding for different score ranges */
+        .bar-high {
+            background: linear-gradient(90deg, #48bb78, #38a169);
+        }
+
+        .bar-medium {
+            background: linear-gradient(90deg, #f6ad55, #ed8936);
+        }
+
+        .bar-low {
+            background: linear-gradient(90deg, #fc8181, #f56565);
+        }
+
+        .score-text {
+            font-size: 0.95rem;
+            color: #4a5568;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .score-text i {
+            color: #667eea;
+        }
+
+        .score-text strong {
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        /* ===== SKILLS SECTION ===== */
+        /* Display missing skills that user should develop */
+        .missing-skills-section {
+            background: #fef5e7;
+            padding: 1.25rem;
+            border-radius: 10px;
+            border-left: 4px solid #f6ad55;
+        }
+
+        .missing-title {
+            font-weight: 600;
+            color: #744210;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .missing-title i {
+            font-size: 1rem;
+        }
+
+        .skills-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        /* Individual skill tags */
+        .skills-list li {
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #744210;
+            border: 1px solid #f6ad55;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .skills-list li i {
+            font-size: 0.75rem;
+        }
+
+        .skills-list li:hover {
+            background: #f6ad55;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ===== PERFECT MATCH ===== */
+        /* Display when user has all required skills */
+        .perfect-match {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(150, 230, 161, 0.3);
+        }
+
+        .perfect-match p {
+            font-size: 1rem;
+            color: #22543d;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .perfect-match i {
+            font-size: 1.25rem;
+        }
+
+        /* ===== NO RESULTS ===== */
+        /* Empty state when no matches found */
+        .no-results {
+            background: white;
+            padding: 4rem 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .no-results i {
+            font-size: 4rem;
+            color: #e53e3e;
+            margin-bottom: 1rem;
+        }
+
+        .no-results .error {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #e53e3e;
+            margin-bottom: 0.5rem;
+        }
+
+        .no-results p:last-child {
+            color: #718096;
+            font-size: 1rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .page-footer {
+            margin-top: 3rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* Back button styling */
+        .back {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .back:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .powered-by {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.9rem;
+        }
+
+        .powered-by strong {
+            font-weight: 700;
+            color: white;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.75rem;
+            }
+
+            .page-header {
+                padding: 2rem 1.5rem;
+            }
+
+            .title {
+                font-size: 1.5rem;
+                flex-direction: column;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .job-card {
+                padding: 1.5rem;
+            }
+
+            .job-title {
+                font-size: 1.2rem;
+            }
+
+            .domain-title {
+                font-size: 1.25rem;
+                padding: 0.875rem 1.25rem;
+            }
+
+            .skills-list {
+                gap: 0.4rem;
+            }
+
+            .skills-list li {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.875rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 1.35rem;
+            }
+
+            .job-card {
+                padding: 1.25rem;
+            }
+
+            .back {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<main class="page">
+    <!-- ===== HEADER ===== -->
+    <header class="page-header">
+        <h1 class="title">
+            <i class="fas fa-bullseye"></i>
+            Career Matches
+        </h1>
+        <p class="subtitle">AI-powered job recommendations based on your profile</p>
+    </header>
+
+    {% if result and result|length > 0 %}
+        {% set current_category = namespace(value=None) %}
+
+        <section class="results">
+            {% for job in result %}
+                <!-- Display domain header when category changes -->
+                {% if job.category != current_category.value %}
+                    {% set current_category.value = job.category %}
+                    
+                    <h2 class="domain-title">
+                        <i class="fas fa-folder-open"></i>
+                        {{ job.category }} Domain
+                    </h2>
+                {% endif %}
+
+                <!-- ===== JOB CARD ===== -->
+                <article class="job-card">
+                    <h3 class="job-title">
+                        <i class="fas fa-briefcase"></i>
+                        {{ job.job_title }}
+                    </h3>
+
+                    <!-- Match Score Visualization -->
+                    <div class="score-section">
+                        <div class="bar-container">
+                            <div class="bar-fill
+                                {% if job.score >= 70 %}bar-high
+                                {% elif job.score >= 40 %}bar-medium
+                                {% else %}bar-low{% endif %}"
+                                style="width: {{ job.score }}%;">
+                            </div>
+                        </div>
+                        <p class="score-text">
+                            <i class="fas fa-chart-line"></i>
+                            Match Score: <strong>{{ job.score }}%</strong>
+                        </p>
+                    </div>
+
+                    <!-- Skills to Develop or Perfect Match -->
+                    {% if job.missing_skills and job.missing_skills|length > 0 %}
+                    <div class="missing-skills-section">
+                        <p class="missing-title">
+                            <i class="fas fa-graduation-cap"></i>
+                            Skills to Develop
+                        </p>
+                        <ul class="skills-list">
+                            {% for skill in job.missing_skills %}
+                            <li>
+                                <i class="fas fa-plus-circle"></i>
+                                {{ skill }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% else %}
+                    <div class="perfect-match">
+                        <p>
+                            <i class="fas fa-check-circle"></i>
+                            <strong>Perfect Match!</strong> You have all required skills
+                        </p>
+                    </div>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </section>
+
+    {% else %}
+        <!-- ===== NO RESULTS STATE ===== -->
+        <section class="no-results">
+            <i class="fas fa-search"></i>
+            <p class="error">No matching careers found</p>
+            <p>Try updating your resume or adding more details about your skills and experience</p>
+        </section>
+    {% endif %}
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="page-footer">
+        <a href="/" class="back">
+            <i class="fas fa-arrow-left"></i>
+            Analyze Another Resume
+        </a>
+        <p class="powered-by">Powered by <strong>NeXora AI</strong></p>
+    </footer>
+</main>
+
+<script>
+    /**
+     * Animate progress bars on page load
+     * Creates a smooth fill effect for visual impact
+     */
+    document.addEventListener('DOMContentLoaded', function() {
+        const bars = document.querySelectorAll('.bar-fill');
+        
+        // Store target widths and set bars to 0
+        bars.forEach(bar => {
+            // IMPORTANT: Save the Flask-rendered width BEFORE modifying it
+            const targetWidth = bar.style.width;
+            bar.dataset.targetWidth = targetWidth; // Store for later
+            
+            // Set to 0 for animation start
+            bar.style.width = '0%';
+        });
+        
+        // Trigger animation after a brief delay
+        setTimeout(() => {
+            bars.forEach(bar => {
+                // Restore the target width from our saved data
+                bar.style.width = bar.dataset.targetWidth;
+            });
+        }, 100);
+    });
+</script>
+
+</body>
+</html>

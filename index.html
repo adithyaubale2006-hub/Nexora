@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeXora - AI Career Intelligence Platform</title>
+    <!-- Font Awesome for professional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== GLOBAL RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ===== BODY & BACKGROUND ===== */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #2d3748;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER NAVIGATION ===== */
+        /* Sticky header with professional styling */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Logo styling with icon */
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2d3748;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo i {
+            font-size: 1.75rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Navigation buttons */
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: #f7fafc;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #4a5568;
+        }
+
+        .user-info i {
+            color: #667eea;
+        }
+
+        .btn {
+            padding: 0.6rem 1.25rem;
+            background: white;
+            color: #2d3748;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #f7fafc;
+            border-color: #cbd5e0;
+            transform: translateY(-1px);
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .main-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* ===== HOME SECTION ===== */
+        .home-section {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Page title */
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.75rem;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Error message styling */
+        .error {
+            background: #fff5f5;
+            color: #c53030;
+            padding: 1rem 1rem 1rem 3rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            border-left: 4px solid #fc8181;
+            animation: shake 0.5s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(252, 129, 129, 0.2);
+        }
+
+        .error i {
+            position: absolute;
+            left: 1rem;
+            font-size: 18px;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        /* ===== INPUT CONTAINER ===== */
+        /* Main card for resume input */
+        .input-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        /* File upload section */
+        .file-upload-section {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1.5rem 2rem;
+            background: #f7fafc;
+        }
+
+        .upload-label {
+            font-size: 0.875rem;
+            color: #4a5568;
+            margin-bottom: 0.75rem;
+            display: block;
+            font-weight: 600;
+        }
+
+        /* Upload button styling */
+        .upload-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.625rem;
+            padding: 0.625rem 1.25rem;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #2d3748;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .upload-btn:hover {
+            background: #f7fafc;
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .upload-btn i {
+            font-size: 1rem;
+        }
+
+        /* File preview card */
+        .file-preview {
+            margin-top: 1rem;
+            padding: 0.875rem 1rem;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.875rem;
+        }
+
+        .file-preview.show {
+            display: flex;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .file-info i {
+            color: #667eea;
+            font-size: 1.25rem;
+        }
+
+        .file-name {
+            font-size: 0.9rem;
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        /* Remove file button */
+        .remove-btn {
+            background: #fff5f5;
+            border: none;
+            color: #c53030;
+            cursor: pointer;
+            font-size: 1.125rem;
+            padding: 0.375rem 0.625rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .remove-btn:hover {
+            background: #fed7d7;
+        }
+
+        /* ===== TEXTAREA SECTION ===== */
+        .textarea-wrapper {
+            position: relative;
+            padding: 1.5rem 2rem;
+        }
+
+        .resume-textarea {
+            width: 100%;
+            min-height: 180px;
+            max-height: 500px;
+            padding: 0;
+            border: none;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+            outline: none;
+            line-height: 1.7;
+            color: #2d3748;
+        }
+
+        .resume-textarea::placeholder {
+            color: #a0aec0;
+        }
+
+        /* Character/word count */
+        .char-count {
+            position: absolute;
+            bottom: 1rem;
+            right: 2rem;
+            font-size: 0.8rem;
+            color: #a0aec0;
+        }
+
+        /* ===== INPUT ACTIONS BAR ===== */
+        .input-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            border-top: 1px solid #e2e8f0;
+            background: #fafafa;
+        }
+
+        .left-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        /* Icon buttons (microphone, etc.) */
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #4a5568;
+            font-size: 1.1rem;
+        }
+
+        .icon-btn:hover {
+            background: #f7fafc;
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        /* Submit button */
+        .submit-btn {
+            padding: 0.625rem 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ===== LISTENING ANIMATION ===== */
+        /* Animated dots for voice input feedback */
+        .listening-dots {
+            display: none;
+            gap: 0.375rem;
+        }
+
+        .listening-dots.show {
+            display: flex;
+        }
+
+        .listening-dots span {
+            width: 8px;
+            height: 8px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: pulse 1.4s infinite ease-in-out;
+        }
+
+        .listening-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .listening-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes pulse {
+            0%, 60%, 100% {
+                opacity: 0.3;
+                transform: scale(0.8);
+            }
+            30% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+
+        /* ===== FEATURES GRID ===== */
+        /* Display platform features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.9rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .powered-by {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .page-subtitle {
+                font-size: 1rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .main-container {
+                padding: 2rem 1rem;
+            }
+
+            .file-upload-section,
+            .textarea-wrapper,
+            .input-actions {
+                padding: 1.25rem 1.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .user-info {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER NAVIGATION ===== -->
+    <div class="header">
+        <div class="header-content">
+            <!-- Logo -->
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                NeXora
+            </div>
+            
+            <!-- Navigation buttons -->
+            <div class="nav-buttons">
+                {% if username %}
+                <!-- Display username when logged in -->
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span>{{ username }}</span>
+                </div>
+                {% endif %}
+                
+                <!-- Logout button -->
+                <a href="/logout" class="btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-container">
+        <div class="home-section">
+            <!-- Page header -->
+            <h1 class="page-title">Find Your Perfect Career Match</h1>
+            <p class="page-subtitle">Upload your resume or paste your experience to get AI-powered job recommendations</p>
+
+            <!-- Error message display -->
+            {% if error %}
+            <div class="error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>{{ error }}</span>
+            </div>
+            {% endif %}
+
+            <!-- Resume upload form -->
+            <form id="resumeForm" method="POST" enctype="multipart/form-data">
+                <div class="input-container">
+                    <!-- File upload section -->
+                    <div class="file-upload-section">
+                        <label class="upload-label">
+                            <i class="fas fa-file-pdf"></i> Resume / CV (PDF)
+                        </label>
+                        <label for="pdfUpload" class="upload-btn">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            Upload PDF
+                        </label>
+                        <input type="file" id="pdfUpload" name="resume_pdf" accept=".pdf" hidden>
+                        
+                        <!-- File preview card (shown after upload) -->
+                        <div id="filePreview" class="file-preview">
+                            <div class="file-info">
+                                <i class="fas fa-file-pdf"></i>
+                                <span class="file-name" id="fileName"></span>
+                            </div>
+                            <button type="button" class="remove-btn" id="removeFile" title="Remove file">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Text input section -->
+                    <div class="textarea-wrapper">
+                        <textarea 
+                            id="resumeInput"
+                            name="resume" 
+                            class="resume-textarea" 
+                            placeholder="Or paste your resume text here... Include your skills, experience, education, and projects (minimum 30 words)"
+                            rows="8"></textarea>
+                        <div class="char-count" id="charCount">0 words</div>
+                    </div>
+
+                    <!-- Action buttons -->
+                    <div class="input-actions">
+                        <div class="left-actions">
+                            <!-- Voice input button -->
+                            <button type="button" class="icon-btn" id="mic-btn" title="Voice input">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            
+                            <!-- Listening animation -->
+                            <div class="listening-dots" id="listeningDots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit button -->
+                        <button type="submit" class="submit-btn" id="sendBtn" disabled>
+                            <span>Analyze Resume</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Features grid -->
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI-Powered Analysis</h3>
+                    <p>Advanced machine learning algorithms analyze your profile</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Match Scoring</h3>
+                    <p>Get detailed match percentages for each career option</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Skill Insights</h3>
+                    <p>Discover which skills to develop for your dream job</p>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="powered-by">
+                Powered by <strong>NeXora AI</strong> | Advanced Career Intelligence Platform
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== FILE UPLOAD HANDLING =====
+        const pdfUpload = document.getElementById('pdfUpload');
+        const filePreview = document.getElementById('filePreview');
+        const fileName = document.getElementById('fileName');
+        const removeFile = document.getElementById('removeFile');
+        const resumeInput = document.getElementById('resumeInput');
+        const submitBtn = document.getElementById('sendBtn');
+        const charCount = document.getElementById('charCount');
+
+        /**
+         * Check if form has valid input (text or file)
+         * Enable/disable submit button accordingly
+         */
+        function checkInputs() {
+            const hasText = resumeInput.value.trim().length > 0;
+            const hasFile = pdfUpload.files.length > 0;
+            submitBtn.disabled = !(hasText || hasFile);
+        }
+
+        /**
+         * Update word count display
+         */
+        function updateCharCount() {
+            const text = resumeInput.value.trim();
+            const wordCount = text ? text.split(/\s+/).length : 0;
+            charCount.textContent = `${wordCount} word${wordCount !== 1 ? 's' : ''}`;
+        }
+
+        // Event listeners
+        resumeInput.addEventListener('input', () => {
+            checkInputs();
+            updateCharCount();
+        });
+
+        pdfUpload.addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                const file = e.target.files[0];
+                fileName.textContent = file.name;
+                filePreview.classList.add('show');
+                checkInputs();
+            }
+        });
+
+        removeFile.addEventListener('click', function() {
+            pdfUpload.value = '';
+            filePreview.classList.remove('show');
+            checkInputs();
+        });
+
+        // ===== MICROPHONE HANDLING =====
+        const micBtn = document.getElementById('mic-btn');
+        const listeningDots = document.getElementById('listeningDots');
+        let isListening = false;
+
+        /**
+         * Toggle voice input
+         * Note: This requires browser speech recognition support
+         */
+        micBtn.addEventListener('click', function() {
+            if (!('webkitSpeechRecognition' in window)) {
+                alert('Voice input is not supported in your browser. Please use Chrome or Edge.');
+                return;
+            }
+
+            isListening = !isListening;
+            
+            if (isListening) {
+                listeningDots.classList.add('show');
+                micBtn.style.display = 'none';
+                // Here you would initialize speech recognition
+                // See mic.js for full implementation
+            } else {
+                listeningDots.classList.remove('show');
+                micBtn.style.display = 'flex';
+            }
+        });
+
+        // Initialize
+        updateCharCount();
+    </script>
+</body>
+</html>
